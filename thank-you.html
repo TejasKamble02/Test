@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <!-- Google Tag Manager -->
+    <script>
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l != "dataLayer" ? "&l=" + l : "";
+        j.async = true;
+        j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, "script", "dataLayer", "GTM-T639VHD");
+    </script>
+    <!-- End Google Tag Manager -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thank You | Katonic AI</title>
+    <meta
+      name="description"
+      content="Thank you for contacting Katonic AI. We'll be in touch within 24 hours."
+    />
+    <meta name="robots" content="noindex, nofollow" />
+     <meta
+      property="og:image"
+      content="katonic-assets.s3.ap-south-1.amazonaws.com/test/og-image.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <link
+      rel="icon"
+      type="image/png"
+      href="favicon.ico"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --primary: #5c31ff;
+        --primary-light: #7c5aff;
+        --primary-dark: #4a22e0;
+        --primary-bg: rgba(92, 49, 255, 0.08);
+        --purple: #9d6fff;
+        --white: #ffffff;
+        --gray-50: #f9fafb;
+        --gray-100: #f3f4f6;
+        --gray-200: #e5e7eb;
+        --gray-300: #d1d5db;
+        --gray-400: #9ca3af;
+        --gray-500: #6b7280;
+        --gray-600: #4b5563;
+        --gray-700: #374151;
+        --gray-800: #1f2937;
+        --gray-900: #111827;
+        --green: #10b981;
+        --green-bg: rgba(16, 185, 129, 0.1);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        font-family:
+          "Inter",
+          -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      body {
+        background: var(--white);
+        color: var(--gray-600);
+        overflow-x: hidden;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      /* Thank You Hero */
+      .thank-you-hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 140px 24px 80px;
+        background: linear-gradient(
+          180deg,
+          var(--white) 0%,
+          var(--gray-50) 100%
+        );
+        position: relative;
+        overflow: hidden;
+      }
+
+      .thank-you-hero::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 60%;
+        height: 100%;
+        background: radial-gradient(
+          ellipse at top right,
+          rgba(92, 49, 255, 0.06) 0%,
+          transparent 60%
+        );
+        pointer-events: none;
+      }
+
+      .thank-you-content {
+        text-align: center;
+        max-width: 600px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .success-icon-large {
+        width: 120px;
+        height: 120px;
+        background: linear-gradient(
+          135deg,
+          var(--green-bg) 0%,
+          rgba(16, 185, 129, 0.2) 100%
+        );
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 32px;
+        position: relative;
+        animation: pulse 2s ease-in-out infinite;
+      }
+
+      .success-icon-large::before {
+        content: "";
+        position: absolute;
+        inset: -8px;
+        border-radius: 50%;
+        border: 2px solid rgba(16, 185, 129, 0.2);
+        animation: ring 2s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+      }
+
+      @keyframes ring {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 0.5;
+        }
+        50% {
+          transform: scale(1.15);
+          opacity: 0.2;
+        }
+      }
+
+      .success-icon-large svg {
+        width: 60px;
+        height: 60px;
+        color: var(--green);
+      }
+
+      .thank-you-content h1 {
+        font-size: 48px;
+        font-weight: 800;
+        color: var(--gray-900);
+        margin-bottom: 16px;
+        letter-spacing: -0.02em;
+      }
+
+      .thank-you-content h1 span {
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--purple) 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .thank-you-content p {
+        font-size: 18px;
+        color: var(--gray-500);
+        line-height: 1.7;
+        margin-bottom: 40px;
+      }
+
+      .thank-you-actions {
+        display: flex;
+        gap: 16px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 16px 32px;
+        border-radius: 12px;
+        font-size: 16px;
+        font-weight: 600;
+        transition: all 0.3s;
+        cursor: pointer;
+        border: none;
+      }
+
+      .btn-primary {
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--primary-dark) 100%
+        );
+        color: var(--white);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 40px rgba(92, 49, 255, 0.4);
+      }
+
+      .btn-secondary {
+        background: var(--white);
+        color: var(--gray-700);
+        border: 2px solid var(--gray-200);
+      }
+
+      .btn-secondary:hover {
+        border-color: var(--primary);
+        color: var(--primary);
+      }
+
+      .btn svg {
+        width: 20px;
+        height: 20px;
+        transition: transform 0.3s;
+      }
+
+      .btn:hover svg {
+        transform: translateX(4px);
+      }
+
+      @media (max-width: 768px) {
+        .thank-you-hero {
+          padding: 120px 24px 60px;
+        }
+        .thank-you-content h1 {
+          font-size: 32px;
+        }
+        .thank-you-content p {
+          font-size: 16px;
+        }
+        .steps-grid {
+          grid-template-columns: 1fr;
+          max-width: 400px;
+        }
+        .thank-you-actions {
+          flex-direction: column;
+        }
+        .btn {
+          width: 100%;
+          justify-content: center;
+        }
+      }
+    </style>
+
+    <link rel="stylesheet" href="/src/css/header.css" />
+    <link rel="stylesheet" href="/src/css/footer.css" />
+  </head>
+  <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript
+      ><iframe
+        src="https://www.googletagmanager.com/ns?id=GTM-T639VHD"
+        height="0"
+        width="0"
+        style="display: none; visibility: hidden"
+      ></iframe
+    ></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <!-- Navigation -->
+    <load src="/src/partials/header.html" />
+
+    <main role="main" id="main-content">
+      <!-- Thank You Hero -->
+      <section class="thank-you-hero">
+        <div class="thank-you-content">
+          <div class="success-icon-large">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+              <polyline points="22 4 12 14.01 9 11.01" />
+            </svg>
+          </div>
+          <h1>Thank You for <span>Reaching Out!</span></h1>
+          <p>
+            We've received your message and a member of our team will be in
+            touch.
+          </p>
+          <div class="thank-you-actions">
+            <a href="/" class="btn btn-primary">
+              Back to Home
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <load src="/src/partials/footer.html" />
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
