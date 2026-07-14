@@ -1,0 +1,61 @@
+version: '3.8'
+
+services:
+  # Development environment configuration
+  api-dev:
+    build: .
+    container_name: katonic-api-dev
+    ports:
+      - "8001:8000"
+    environment:
+      API_NAME: "Katonic Dev API"
+      API_VERSION: "1.0.0"
+      ENVIRONMENT: "development"
+      DEBUG_MODE: "true"
+      MAX_ITEMS: "50"
+      TIMEOUT: "30"
+      PORT: "8000"
+    volumes:
+      - .:/app
+    command: python api_app.py
+    networks:
+      - katonic-network
+
+  # Staging environment configuration
+  api-staging:
+    build: .
+    container_name: katonic-api-staging
+    ports:
+      - "8002:8000"
+    environment:
+      API_NAME: "Katonic Staging API"
+      API_VERSION: "1.0.0"
+      ENVIRONMENT: "staging"
+      DEBUG_MODE: "false"
+      MAX_ITEMS: "100"
+      TIMEOUT: "45"
+      PORT: "8000"
+    networks:
+      - katonic-network
+
+  # Production environment configuration
+  api-prod:
+    build: .
+    container_name: katonic-api-prod
+    ports:
+      - "8003:8000"
+    environment:
+      API_NAME: "Katonic Production API"
+      API_VERSION: "1.0.0"
+      ENVIRONMENT: "production"
+      DEBUG_MODE: "false"
+      MAX_ITEMS: "200"
+      TIMEOUT: "60"
+      PORT: "8000"
+    networks:
+      - katonic-network
+    restart: unless-stopped
+
+networks:
+  katonic-network:
+    driver: bridge

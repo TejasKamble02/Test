@@ -1,0 +1,471 @@
+{
+  "info": {
+    "_postman_id": "katonic-test-api",
+    "name": "Katonic Test API",
+    "description": "Complete API test collection for Katonic AppStudio deployment",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health & Info",
+      "item": [
+        {
+          "name": "Root Endpoint",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/",
+              "host": ["{{base_url}}"],
+              "path": [""]
+            },
+            "description": "Get API root information"
+          },
+          "response": []
+        },
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/health",
+              "host": ["{{base_url}}"],
+              "path": ["health"]
+            },
+            "description": "Check API health status"
+          },
+          "response": []
+        },
+        {
+          "name": "Configuration (Debug)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/config",
+              "host": ["{{base_url}}"],
+              "path": ["config"]
+            },
+            "description": "Get current configuration (only available in debug mode)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Items Management",
+      "item": [
+        {
+          "name": "List All Items",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/items",
+              "host": ["{{base_url}}"],
+              "path": ["items"]
+            },
+            "description": "List all items with default pagination"
+          },
+          "response": []
+        },
+        {
+          "name": "List Items - Custom Pagination",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/items?skip=0&limit=5",
+              "host": ["{{base_url}}"],
+              "path": ["items"],
+              "query": [
+                {
+                  "key": "skip",
+                  "value": "0",
+                  "description": "Number of items to skip"
+                },
+                {
+                  "key": "limit",
+                  "value": "5",
+                  "description": "Number of items to return"
+                }
+              ]
+            },
+            "description": "List items with custom skip and limit"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Item by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/items/1",
+              "host": ["{{base_url}}"],
+              "path": ["items", "1"]
+            },
+            "description": "Get a specific item by ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Item - Not Found",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/items/999",
+              "host": ["{{base_url}}"],
+              "path": ["items", "999"]
+            },
+            "description": "Try to get non-existent item (should return 404)"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Item",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 4,\n  \"name\": \"Monitor\",\n  \"description\": \"4K UltraWide Monitor\",\n  \"price\": 599.99,\n  \"quantity\": 3\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/items",
+              "host": ["{{base_url}}"],
+              "path": ["items"]
+            },
+            "description": "Create a new item"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Duplicate Item (Error)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 4,\n  \"name\": \"Monitor\",\n  \"description\": \"Duplicate item\",\n  \"price\": 599.99,\n  \"quantity\": 3\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/items",
+              "host": ["{{base_url}}"],
+              "path": ["items"]
+            },
+            "description": "Try to create duplicate item (should return 400)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Text Processing",
+      "item": [
+        {
+          "name": "Process - Basic",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/process?text=hello",
+              "host": ["{{base_url}}"],
+              "path": ["process"],
+              "query": [
+                {
+                  "key": "text",
+                  "value": "hello",
+                  "description": "Input text to process"
+                }
+              ]
+            },
+            "description": "Basic text processing with no transformations"
+          },
+          "response": []
+        },
+        {
+          "name": "Process - Uppercase",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/process?text=hello&uppercase=true",
+              "host": ["{{base_url}}"],
+              "path": ["process"],
+              "query": [
+                {
+                  "key": "text",
+                  "value": "hello"
+                },
+                {
+                  "key": "uppercase",
+                  "value": "true"
+                }
+              ]
+            },
+            "description": "Convert text to uppercase"
+          },
+          "response": []
+        },
+        {
+          "name": "Process - Reverse",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/process?text=hello&reverse=true",
+              "host": ["{{base_url}}"],
+              "path": ["process"],
+              "query": [
+                {
+                  "key": "text",
+                  "value": "hello"
+                },
+                {
+                  "key": "reverse",
+                  "value": "true"
+                }
+              ]
+            },
+            "description": "Reverse the text"
+          },
+          "response": []
+        },
+        {
+          "name": "Process - Uppercase + Reverse",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/process?text=katonic&uppercase=true&reverse=true",
+              "host": ["{{base_url}}"],
+              "path": ["process"],
+              "query": [
+                {
+                  "key": "text",
+                  "value": "katonic"
+                },
+                {
+                  "key": "uppercase",
+                  "value": "true"
+                },
+                {
+                  "key": "reverse",
+                  "value": "true"
+                }
+              ]
+            },
+            "description": "Apply both uppercase and reverse"
+          },
+          "response": []
+        },
+        {
+          "name": "Process - With Repeat",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/process?text=api&repeat=3",
+              "host": ["{{base_url}}"],
+              "path": ["process"],
+              "query": [
+                {
+                  "key": "text",
+                  "value": "api"
+                },
+                {
+                  "key": "repeat",
+                  "value": "3"
+                }
+              ]
+            },
+            "description": "Repeat the text multiple times"
+          },
+          "response": []
+        },
+        {
+          "name": "Process - All Parameters",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/process?text=test&uppercase=true&reverse=true&repeat=2",
+              "host": ["{{base_url}}"],
+              "path": ["process"],
+              "query": [
+                {
+                  "key": "text",
+                  "value": "test"
+                },
+                {
+                  "key": "uppercase",
+                  "value": "true"
+                },
+                {
+                  "key": "reverse",
+                  "value": "true"
+                },
+                {
+                  "key": "repeat",
+                  "value": "2"
+                }
+              ]
+            },
+            "description": "Use all available parameters"
+          },
+          "response": []
+        },
+        {
+          "name": "Process - Max Repeat",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/process?text=api&repeat=5",
+              "host": ["{{base_url}}"],
+              "path": ["process"],
+              "query": [
+                {
+                  "key": "text",
+                  "value": "api"
+                },
+                {
+                  "key": "repeat",
+                  "value": "5"
+                }
+              ]
+            },
+            "description": "Test maximum repeat value (5)"
+          },
+          "response": []
+        },
+        {
+          "name": "Process - Empty Text (Error)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/process?text=",
+              "host": ["{{base_url}}"],
+              "path": ["process"],
+              "query": [
+                {
+                  "key": "text",
+                  "value": ""
+                }
+              ]
+            },
+            "description": "Try empty text (should return 422)"
+          },
+          "response": []
+        },
+        {
+          "name": "Process - Long Text",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/process?text=Katonic%20AppStudio%20is%20a%20powerful%20platform%20for%20deploying%20and%20managing%20applications",
+              "host": ["{{base_url}}"],
+              "path": ["process"],
+              "query": [
+                {
+                  "key": "text",
+                  "value": "Katonic AppStudio is a powerful platform for deploying and managing applications"
+                }
+              ]
+            },
+            "description": "Test with longer text input"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Environment Tests",
+      "item": [
+        {
+          "name": "Test Dev Environment",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{dev_url}}/health",
+              "host": ["{{dev_url}}"],
+              "path": ["health"]
+            },
+            "description": "Test development environment deployment"
+          },
+          "response": []
+        },
+        {
+          "name": "Test Staging Environment",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{staging_url}}/health",
+              "host": ["{{staging_url}}"],
+              "path": ["health"]
+            },
+            "description": "Test staging environment deployment"
+          },
+          "response": []
+        },
+        {
+          "name": "Test Production Environment",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{prod_url}}/health",
+              "host": ["{{prod_url}}"],
+              "path": ["health"]
+            },
+            "description": "Test production environment deployment"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "type": "string",
+      "description": "Base URL for API requests"
+    },
+    {
+      "key": "dev_url",
+      "value": "https://dev.your-app.katonic.platform",
+      "type": "string",
+      "description": "Development environment URL"
+    },
+    {
+      "key": "staging_url",
+      "value": "https://staging.your-app.katonic.platform",
+      "type": "string",
+      "description": "Staging environment URL"
+    },
+    {
+      "key": "prod_url",
+      "value": "https://prod.your-app.katonic.platform",
+      "type": "string",
+      "description": "Production environment URL"
+    }
+  ]
+}
